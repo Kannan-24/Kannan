@@ -11,6 +11,11 @@
   flex-direction: column;
 }
 
+/* Only as tall as its content; the PDF preview beside it is much taller. */
+.res-term-window {
+  align-self: start;
+}
+
 .res-term {
   display: flex;
   flex: 1;
@@ -48,31 +53,6 @@
   margin-top: 2px;
   font-size: 0.85rem;
   color: var(--text-faint);
-}
-
-.res-output {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 24px;
-  padding: 16px 18px;
-  border-left: 2px solid var(--accent-line);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: var(--surface-2);
-  font-size: 0.85rem;
-}
-
-.res-result {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-  color: var(--text);
-}
-
-.res-result > span:first-child {
-  font-family: var(--font-mono);
-  color: var(--accent);
 }
 
 .res-actions {

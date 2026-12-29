@@ -70,21 +70,6 @@ const Resume = () => {
               </div>
             </div>
 
-            <div className="res-output">
-              <p className="prompt">
-                <b>kannan@portfolio</b>:~$ file {profile.resumeFileName}
-              </p>
-              <p className="res-result">
-                <span aria-hidden="true">&gt;</span> PDF document · Professional resume
-              </p>
-              <p className="prompt">
-                <b>kannan@portfolio</b>:~$ status --resume
-              </p>
-              <p className="res-result">
-                <span className="live-dot" aria-hidden="true" /> Up to date and ready to download
-              </p>
-            </div>
-
             <div className="res-actions">
               <a href={profile.resume} download={profile.resumeFileName} className="btn btn-primary">
                 <FaDownload aria-hidden="true" /> Download resume

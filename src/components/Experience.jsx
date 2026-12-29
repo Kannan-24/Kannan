@@ -61,7 +61,7 @@ const Experience = () => (
         <div className="exp-main" data-reveal style={{ "--reveal-delay": "100ms" }}>
           <Window title="~/experience" meta="git log --graph" bodyClassName="exp-log">
             {experiences.map((job) => (
-              <article className={`exp-entry ${job.current ? "is-current" : ""}`} key={job.company}>
+              <article className={`exp-entry ${job.current ? "is-current" : ""}`} key={job.company + job.role}>
                 <div className="exp-commit">
                   <span className="exp-node" aria-hidden="true" />
                   <code className="exp-hash">{shortHash(job.company + job.role)}</code>

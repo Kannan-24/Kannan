@@ -44,6 +44,17 @@
   font-size: 1.05rem;
 }
 
+/* The global :focus-visible ring gets clipped by the dialog's rounded edge,
+   so focus is shown on the whole search row instead. */
+.cmdk-input:focus-visible {
+  outline: none;
+}
+
+.cmdk-input-row:focus-within {
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
 .cmdk-input::placeholder {
   color: var(--text-faint);
 }

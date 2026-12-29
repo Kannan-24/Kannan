@@ -54,14 +54,51 @@ export const stats = [
   { value: "Goal", label: "Build impactful products", tone: "amber" },
 ];
 
+// One entry per role, newest first.
 export const experiences = [
+  {
+    company: "NuWare Systems LLP",
+    role: "Associate Software Engineer",
+    type: "Full-time",
+    location: "Bangalore, India",
+    period: "Jul 2026 — Present",
+    current: true,
+    path: "/work/appeals-grievances",
+    summary:
+      "Handling application development for a multi-tenant Appeals & Grievances platform that health plans use to take cases from intake to resolution within regulatory deadlines. Recognized by senior leadership for outstanding contributions, following positive client feedback on the project.",
+    contributions: [
+      {
+        title: "Case APIs & Automated Intake",
+        text: "Built REST APIs for intake, case details, documents, determinations, queues and reporting. Low-confidence intake and possible duplicates go to separate review queues.",
+      },
+      {
+        title: "Queue Routing & Clinical Review",
+        text: "Routed cases to work queues by line of business and case type, with supervisor reassignment, clinical review and external review tracking for escalated cases.",
+      },
+      {
+        title: "Letters & Deadline Tracking",
+        text: "Generated PDF letters from configurable templates, and added deadline rules, dashboards, reporting and bottleneck views that show where work builds up.",
+      },
+      {
+        title: "Access Control & Audit",
+        text: "Built role-based access with users, roles and permissions, data isolation between organizations, Microsoft Entra ID (Azure AD) single sign-on and full audit logs.",
+      },
+      {
+        title: "Database & Testing",
+        text: "Managed database schema changes with Alembic migrations and seed scripts, and wrote automated tests with Pytest.",
+      },
+    ],
+    tech: [
+      "Python", "FastAPI", "SQLAlchemy", "Alembic", "SQL Server", "React.js",
+      "TypeScript", "Tailwind CSS", "Azure Blob Storage", "Entra ID SSO", "JWT", "Pytest",
+    ],
+  },
   {
     company: "NuWare Systems LLP",
     role: "Software Developer Trainee",
     type: "Full-time",
     location: "Bangalore, India",
-    period: "Oct 2025 — Present",
-    current: true,
+    period: "Oct 2025 — Jun 2026",
     path: "/work/enterprise-solutions",
     summary:
       "Core developer driving full-stack automation, document intelligence, and platform enhancements across production insurance claims processing and healthcare quality analytics applications.",
@@ -83,8 +120,8 @@ export const experiences = [
         text: "Integrated AWS Textract with Tesseract OCR as fallback, engineered split-file origin mapping for traceability, and automated file movement and CSV exports.",
       },
       {
-        title: "Healthcare Quality Analytics",
-        text: "Built a configuration-driven quality-measures module, optimized dashboard queries, organized audit logging, and supported deployment activities.",
+        title: "RAT — Dynamic Quality Measures & Enterprise Application",
+        text: "Developed a configuration-driven Quality Measures section supporting multiple measures and services, improved Coder Dashboard and Coder Review queries, enhanced Member Chart fields, organized audit logging, and supported deployments.",
       },
     ],
     tech: [
@@ -167,7 +204,7 @@ export const skillCategories = [
   },
 ];
 
-export const projectCategories = ["All", "Data & Automation", "Web Apps", "Websites & UI"];
+export const projectCategories = ["All", "Data & Automation", "Web Apps"];
 
 // Case studies. Each card shows: problem → solution → result, tech tags, and
 // Live demo / GitHub buttons (a button is hidden when its link is missing).
@@ -177,7 +214,21 @@ export const projectCategories = ["All", "Data & Automation", "Web Apps", "Websi
 // (hours saved per week, documents processed per day, etc.).
 export const projects = [
   {
-    title: "Insurance Claims Document Automation",
+    title: "Appeals & Grievances",
+    category: "Web Apps",
+    fileName: "appeals_grievances.md",
+    workProject: true,
+    problem:
+      "Health plans must resolve member and provider appeals and grievances within regulatory deadlines, with many people involved in each case.",
+    solution:
+      "A multi-tenant web application with one workflow for automated intake, queue routing, clinical review, decisions and PDF letters, plus role-based access and data isolation between organizations.",
+    result:
+      "Delivered to production, with positive feedback from client leadership. Deadline tracking and dashboards show where work builds up, and every case change is audited.",
+    workflow: ["Intake", "Route", "Assign", "Review", "Decide", "Letter", "Close"],
+    tags: ["Python", "FastAPI", "SQL Server", "React", "TypeScript", "Azure Blob Storage"],
+  },
+  {
+    title: "Claim Processing, Extraction & Verification",
     category: "Data & Automation",
     fileName: "claims_automation.md",
     workProject: true,
@@ -191,17 +242,17 @@ export const projects = [
     tags: ["Python", "Flask", "Streamlit", "AWS Textract", "Tesseract OCR", "SQL Server"],
   },
   {
-    title: "Healthcare Quality Analytics Module",
+    title: "RAT — Dynamic Quality Measures & Enterprise Application",
     category: "Web Apps",
-    fileName: "quality_measures.md",
+    fileName: "rat_quality_measures.md",
     workProject: true,
     problem:
-      "Every new healthcare quality measure needed its own hand-coded screens and logic, which slowed down releases.",
+      "Adding each new quality measure or service meant repeated hard-coded development.",
     solution:
-      "A configuration-driven module where measures and services are defined as data, plus faster dashboard queries and organized audit logging.",
+      "A dynamic, configuration-driven Quality Measures section supporting multiple measures and services, plus faster Coder Dashboard and Coder Review queries, new Member Chart fields and better organized audit logs.",
     result:
-      "New measures are added through configuration instead of new code, with a full audit trail of user activity.",
-    tags: ["React", "Python", "SQL", "REST APIs", "Audit Logging"],
+      "Easier to maintain and extend through configuration, with better application performance and usability.",
+    tags: ["React", "Python", "SQL", "API Integration"],
   },
   {
     title: "CO-PO Attainment Tracking Tool",
@@ -237,18 +288,6 @@ export const projects = [
     result: "Fewer manual errors and real-time visibility of the transport fleet.",
     tags: ["Laravel", "Tailwind CSS", "MySQL", "Live Tracking"],
     githubLink: "https://github.com/Kannan-24/atms",
-  },
-  {
-    title: "Music Streaming UI (Spotify-inspired)",
-    category: "Websites & UI",
-    fileName: "music_player.md",
-    problem:
-      "Practice project: build a complex streaming-app interface that works on every screen size.",
-    solution: "A responsive React interface with playlist and category pages built from reusable components.",
-    result: "Responsive from mobile to desktop and deployed live on Netlify.",
-    tags: ["React", "HTML", "CSS", "Responsive UI"],
-    githubLink: "https://github.com/Kannan-24/music-player",
-    liveLink: "https://kannanmp.netlify.app",
   },
 ];
 
