@@ -1,51 +1,29 @@
-import { useEffect, useRef, useState } from "react";
 import { FaDownload, FaExternalLinkAlt, FaFilePdf } from "react-icons/fa";
-import { profile, sectionNumber } from "../data/portfolio";
+import { experiences, profile, sectionNumber, stats } from "../data/portfolio";
 import SectionHeading from "./ui/SectionHeading";
 import Window from "./ui/Window";
 import "./Resume.css";
 
-// The inline PDF preview downloads the whole PDF, so only mount it when the
-// section is about to scroll into view (not on first page load).
-const useNearViewport = (margin = "400px") => {
-  const ref = useRef(null);
-  const [near, setNear] = useState(false);
+// Page images made from the PDF by `npm run resume:preview`. Browsers don't let
+// us style their built-in PDF viewer, so the preview shows these instead.
+const pages = Object.entries(
+  import.meta.glob("../assets/resume/page-*.webp", { eager: true, import: "default" })
+)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, src]) => src);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) {
-      setNear(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setNear(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: `${margin} 0px` }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [margin]);
+const currentJob = experiences.find((job) => job.current) ?? experiences[0];
 
-  return [ref, near];
-};
-
-const OpenResume = ({ message }) => (
-  <div className="res-pdf-fallback">
-    <FaFilePdf aria-hidden="true" />
-    <p>{message}</p>
-    <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-      Open the resume
-    </a>
-  </div>
-);
+const highlights = [
+  ["Current role", currentJob.role],
+  ["Company", currentJob.company],
+  ["Experience", stats.find((s) => s.label === "Experience")?.value],
+  ["Core stack", "Python · FastAPI · React · SQL Server"],
+  ["Education", profile.education],
+  ["Location", profile.location],
+].filter(([, value]) => value);
 
 const Resume = () => {
-  const [previewRef, showPreview] = useNearViewport();
-
   return (
     <section id="resume" className="section res" aria-labelledby="resume-title">
       <div className="container">
@@ -66,7 +44,7 @@ const Resume = () => {
               </span>
               <div>
                 <p className="res-file-name">{profile.resumeFileName}</p>
-                <p className="res-file-meta">PDF document · 2 pages</p>
+                <p className="res-file-meta">PDF document · {pages.length} pages</p>
               </div>
             </div>
 
@@ -78,6 +56,15 @@ const Resume = () => {
                 <FaExternalLinkAlt aria-hidden="true" /> Open in new tab
               </a>
             </div>
+
+            <dl className="res-highlights">
+              {highlights.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
 
             <figure className="res-quote">
               <blockquote>“Success is the sum of small efforts, repeated day in and day out.”</blockquote>
@@ -93,19 +80,16 @@ const Resume = () => {
             data-reveal
             style={{ "--reveal-delay": "100ms" }}
           >
-            <div ref={previewRef} className="res-pdf-slot">
-              {showPreview ? (
-                <object
-                  data={`${profile.resume}#view=FitH&toolbar=0`}
-                  type="application/pdf"
-                  aria-label="Resume preview"
-                  className="res-pdf"
-                >
-                  <OpenResume message="Your browser can't preview PDFs inline." />
-                </object>
-              ) : (
-                <OpenResume message={profile.resumeFileName} />
-              )}
+            <div className="res-pages" role="region" aria-label="Resume preview" tabIndex={0}>
+              {pages.map((src, i) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`Resume page ${i + 1} of ${pages.length}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
             </div>
           </Window>
         </div>

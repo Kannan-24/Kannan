@@ -11,11 +11,6 @@
   flex-direction: column;
 }
 
-/* Only as tall as its content; the PDF preview beside it is much taller. */
-.res-term-window {
-  align-self: start;
-}
-
 .res-term {
   display: flex;
   flex: 1;
@@ -62,6 +57,38 @@
   margin-top: 24px;
 }
 
+.res-highlights {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 24px 0 0;
+}
+
+.res-highlights > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.res-highlights dt {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--text-faint);
+}
+
+.res-highlights dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text);
+}
+
 .res-quote {
   margin: auto 0 0;
   padding-top: 28px;
@@ -86,40 +113,58 @@
 }
 
 .res-preview-body {
-  flex: 1;
-  min-height: 520px;
+  padding: 14px;
+  background: var(--surface-2);
+}
+
+.res-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 560px;
+  overflow-y: auto;
+  /* The frame stays put while the pages scroll, so its edge is always visible. */
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
   background: var(--surface-3);
 }
 
-.res-pdf {
+.res-pages img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 520px;
-  border: 0;
+  height: auto;
+  min-height: 300px; /* keeps lazy-loaded pages from collapsing */
+  flex-shrink: 0;
+  background: #fff;
 }
 
-.res-pdf-slot {
-  height: 100%;
-  min-height: 520px;
+.res-pages:focus-visible {
+  outline-offset: -2px;
 }
 
-.res-pdf-fallback {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  height: 100%;
-  min-height: 520px;
-  padding: 24px;
-  text-align: center;
-  color: var(--text-muted);
+.res-pages::-webkit-scrollbar {
+  width: 10px;
 }
 
-.res-pdf-fallback svg {
-  font-size: 2.5rem;
-  color: var(--accent);
+.res-pages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.res-pages::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background: var(--accent-line) padding-box;
+}
+
+.res-pages::-webkit-scrollbar-thumb:hover {
+  background: var(--accent) padding-box;
+}
+
+/* Firefox has no ::-webkit-scrollbar support. */
+@supports not selector(::-webkit-scrollbar) {
+  .res-pages {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-line) transparent;
+  }
 }
 
 @media (max-width: 900px) {
@@ -127,7 +172,7 @@
     grid-template-columns: 1fr;
   }
 
-  /* Mobile browsers rarely render inline PDFs well — rely on the buttons. */
+  /* The pages are too small to read on phones — rely on the buttons. */
   .res-preview {
     display: none;
   }

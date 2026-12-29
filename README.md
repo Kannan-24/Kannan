@@ -37,7 +37,7 @@ npm run preview  # serve the production build
 | Hero text, projects (case studies), experience, skills | **`src/data/portfolio.js`** |
 | `<noscript>` summary and meta tags layout | `index.html` (values come from `site.js`) |
 
-- Resume PDF: `public/Kannan_Resume.pdf` (path set in `profile.resume`)
+- Resume PDF: `public/Kannan_Resume.pdf` (path set in `profile.resume`). After replacing it, run `npm run resume:preview` to refresh the page images shown in the Resume section
 - Images: `src/assets/*.webp`
 - Section order (and the `01 //` numbers) follow the `sections` list in `portfolio.js`.
 
